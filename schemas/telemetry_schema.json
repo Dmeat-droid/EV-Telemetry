@@ -1,0 +1,65 @@
+{
+  "schema_version": "3.0.0",
+  "vehicle_id": "EV-FSAE-01",
+  "mqtt": {
+    "telemetry_topic": "anargya-gen9/test-broker",
+    "qos": 0,
+    "default_rate_hz": 20
+  },
+  "payload_format": {
+    "mode": "can_binary",
+    "supported_modes": ["can_binary", "can_json", "can_hex"],
+    "binary_layout": {
+      "byte_order": "little",
+      "packed": true,
+      "fields": [
+        { "name": "id", "type": "uint32", "offset": 0, "size_bytes": 4 },
+        { "name": "dlc", "type": "uint8", "offset": 4, "size_bytes": 1 },
+        { "name": "ide", "type": "uint8", "offset": 5, "size_bytes": 1 },
+        { "name": "data", "type": "bytes", "offset": 6, "size_bytes": 8 },
+        { "name": "time_t", "type": "int64_or_int32_epoch_s", "offset": 14, "size_bytes": 8 }
+      ],
+      "note": "Total 22 bytes when sizeof(time_t)=8 (or 18 bytes when sizeof(time_t)=4). Adjust size_bytes/packed if firmware uses C struct padding."
+    }
+  },
+  "can_messages": [
+    {
+      "id": "0x100",
+      "ide": 0,
+      "name": "VCU_DriveState",
+      "dlc": 8,
+      "signals": [
+        { "key": "speed_kmh", "label": "Vehicle Speed", "unit": "km/h", "group": "performance", "start_byte": 0, "length_bytes": 2, "byte_order": "little", "signed": false, "scale": 0.1, "offset": 0 },
+        { "key": "motor_rpm", "label": "Motor RPM", "unit": "RPM", "group": "performance", "start_byte": 2, "length_bytes": 2, "byte_order": "little", "signed": true, "scale": 1, "offset": 0 },
+        { "key": "apps_pct", "label": "Throttle (APPS)", "unit": "%", "group": "performance", "start_byte": 4, "length_bytes": 1, "byte_order": "little", "signed": false, "scale": 0.5, "offset": 0 },
+        { "key": "brake_bar", "label": "Brake Pressure", "unit": "bar", "group": "performance", "start_byte": 5, "length_bytes": 1, "byte_order": "little", "signed": false, "scale": 0.5, "offset": 0 },
+        { "key": "state_code", "label": "Vehicle State", "unit": "enum", "group": "safety", "start_byte": 6, "length_bytes": 1, "byte_order": "little", "signed": false, "scale": 1, "offset": 0, "enum": { "0": "READY", "1": "ACCEL", "2": "CRUISE", "3": "BRAKE_REGEN" } },
+        { "key": "ts_active", "label": "Tractive System Active", "unit": "bool", "group": "safety", "start_byte": 7, "length_bytes": 1, "bit": 0, "byte_order": "little", "signed": false, "scale": 1, "offset": 0 }
+      ]
+    },
+    {
+      "id": "0x101",
+      "ide": 0,
+      "name": "BMS_PackStatus",
+      "dlc": 8,
+      "signals": [
+        { "key": "pack_voltage_v", "label": "Pack Voltage", "unit": "V", "group": "safety", "start_byte": 0, "length_bytes": 2, "byte_order": "little", "signed": false, "scale": 0.1, "offset": 0 },
+        { "key": "pack_current_a", "label": "Pack Current", "unit": "A", "group": "safety", "start_byte": 2, "length_bytes": 2, "byte_order": "little", "signed": true, "scale": 0.1, "offset": 0 },
+        { "key": "cell_v_min", "label": "Cell Voltage Min", "unit": "V", "group": "safety", "start_byte": 4, "length_bytes": 2, "byte_order": "little", "signed": false, "scale": 0.001, "offset": 0 },
+        { "key": "cell_v_max", "label": "Cell Voltage Max", "unit": "V", "group": "safety", "start_byte": 6, "length_bytes": 2, "byte_order": "little", "signed": false, "scale": 0.001, "offset": 0 }
+      ]
+    },
+    {
+      "id": "0x102",
+      "ide": 0,
+      "name": "Thermal_SOC",
+      "dlc": 8,
+      "signals": [
+        { "key": "soc_pct", "label": "State of Charge", "unit": "%", "group": "safety", "start_byte": 0, "length_bytes": 1, "byte_order": "little", "signed": false, "scale": 0.5, "offset": 0 },
+        { "key": "bms_temp_max_c", "label": "Battery Temp Max", "unit": "C", "group": "safety", "start_byte": 1, "length_bytes": 1, "byte_order": "little", "signed": true, "scale": 1, "offset": 0 },
+        { "key": "inv_temp_c", "label": "Inverter Temp", "unit": "C", "group": "safety", "start_byte": 2, "length_bytes": 1, "byte_order": "little", "signed": true, "scale": 1, "offset": 0 },
+        { "key": "motor_temp_c", "label": "Motor Temp", "unit": "C", "group": "safety", "start_byte": 3, "length_bytes": 1, "byte_order": "little", "signed": true, "scale": 1, "offset": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "broker": "broker.avisha.id",
+  "port": 8084,
+  "wss": true,
+  "ws_path": "/mqtt",
+  "tls": true,
+  "username": "your-username",
+  "password": "your-password"
+}
